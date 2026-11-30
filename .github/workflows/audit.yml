@@ -32,13 +32,16 @@ jobs:
             bun install
           fi
 
+      # Before the checks below, because they import the package by name and therefore need `dist`.
+      # Also runs verify.mjs and smoke.mjs: exports, specifiers, runtime files, and an actual import of
+      # the built package plus an evaluation of the standalone bundle.
+      - name: Build
+        run: bun run build
+
+      # The audit harness type checks against `src`, so this works without the build above; ordering it
+      # after simply keeps the failure output in the order the checks are usually read.
       - name: Type check
         run: bun run typecheck
 
       - name: Unit tests
         run: bun run test
-
-      # Also runs verify.mjs and smoke.mjs: exports, specifiers, runtime files, and an actual import of
-      # the built package plus an evaluation of the standalone bundle.
-      - name: Build
-        run: bun run build

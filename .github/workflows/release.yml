@@ -68,11 +68,14 @@ jobs:
             bun install
           fi
 
-      - name: Type check
-        run: bun run typecheck
-
+      # Build first: it runs verify and smoke on the artifacts this release publishes, so a failure there
+      # stops the run before anything is tagged. (`bun run typecheck` resolves the package to `src`, so it
+      # does not depend on `dist` either way.)
       - name: Build
         run: bun run build
+
+      - name: Type check
+        run: bun run typecheck
 
       # A package that is not on npm yet publishes the version already in package.json, so the first
       # release is v1.0.0 instead of skipping to 1.0.1; every later run bumps.

@@ -1,8 +1,18 @@
 {
     "extends": "../tsconfig.json",
     "compilerOptions": {
-        "types": ["bun"]
+        "baseUrl": ".",
+        "types": ["bun"],
+
+        // The harness imports the package by name, which resolves through `exports` to `dist/`. Point the
+        // type checker at the sources instead: it then works on a fresh clone (where `dist` does not exist
+        // yet), and it checks the harness against the code in this commit rather than the last build.
+        "paths": {
+            "@pandaqi/pq-game-material": ["../src/index"],
+            "@pandaqi/pq-game-material/*": ["../src/*"]
+        }
     },
+
     // The tests run under Bun, which strips types; their fake canvas is deliberately partial, so they
     // are checked by running them rather than by tsc.
     "include": ["src/**/*.ts", "bench/**/*.ts"]

@@ -147,9 +147,13 @@
   "scripts": {
     "build": "bun run scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p audit/tsconfig.json",
+    "pretest": "bun run scripts/require-dist.mjs",
     "test": "bun test audit/tests",
+    "prebench:frame": "bun run scripts/require-dist.mjs",
     "bench:frame": "bun run audit/src/frame-bench.ts",
+    "prebench:tree-shake": "bun run scripts/require-dist.mjs",
     "bench:tree-shake": "bun run audit/src/tree-shake.ts",
+    "predemo:webgpu": "bun run scripts/require-dist.mjs",
     "demo:webgpu": "bun run audit/src/webgpu-demo.ts",
     "prepublishOnly": "bun run build"
   },
