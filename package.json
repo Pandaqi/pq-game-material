@@ -1,0 +1,161 @@
+{
+  "name": "@pandaqi/pq-game-material",
+  "version": "1.0.0",
+  "description": "Generate material for tabletop games (cards, tokens, boards) in the browser and export a print-ready PDF.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pandaqi",
+  "homepage": "https://github.com/Pandaqi/pq-game-material#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pandaqi/pq-game-material.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pandaqi/pq-game-material/issues"
+  },
+  "keywords": [
+    "board-games",
+    "tabletop",
+    "print-and-play",
+    "game-material",
+    "canvas",
+    "pdf",
+    "generator",
+    "pandaqi"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./draw": {
+      "types": "./dist/draw/index.d.ts",
+      "default": "./dist/draw/index.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry/index.d.ts",
+      "default": "./dist/geometry/index.js"
+    },
+    "./geometry/graphs": {
+      "types": "./dist/geometry/graphs/index.d.ts",
+      "default": "./dist/geometry/graphs/index.js"
+    },
+    "./geometry/intersection": {
+      "types": "./dist/geometry/intersection/index.d.ts",
+      "default": "./dist/geometry/intersection/index.js"
+    },
+    "./geometry/paths": {
+      "types": "./dist/geometry/paths/index.d.ts",
+      "default": "./dist/geometry/paths/index.js"
+    },
+    "./geometry/shapes": {
+      "types": "./dist/geometry/shapes/index.d.ts",
+      "default": "./dist/geometry/shapes/index.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "default": "./dist/layout/index.js"
+    },
+    "./layout/canvas": {
+      "types": "./dist/layout/canvas/index.d.ts",
+      "default": "./dist/layout/canvas/index.js"
+    },
+    "./layout/color": {
+      "types": "./dist/layout/color/index.d.ts",
+      "default": "./dist/layout/color/index.js"
+    },
+    "./layout/effects": {
+      "types": "./dist/layout/effects/index.d.ts",
+      "default": "./dist/layout/effects/index.js"
+    },
+    "./layout/patterns": {
+      "types": "./dist/layout/patterns/index.d.ts",
+      "default": "./dist/layout/patterns/index.js"
+    },
+    "./layout/resources": {
+      "types": "./dist/layout/resources/index.d.ts",
+      "default": "./dist/layout/resources/index.js"
+    },
+    "./layout/text": {
+      "types": "./dist/layout/text/index.d.ts",
+      "default": "./dist/layout/text/index.js"
+    },
+    "./layout/tools": {
+      "types": "./dist/layout/tools/index.d.ts",
+      "default": "./dist/layout/tools/index.js"
+    },
+    "./renderers": {
+      "types": "./dist/renderers/index.d.ts",
+      "default": "./dist/renderers/index.js"
+    },
+    "./settings": {
+      "types": "./dist/settings/index.d.ts",
+      "default": "./dist/settings/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "default": "./dist/tools/index.js"
+    },
+    "./tools/collections": {
+      "types": "./dist/tools/collections/index.d.ts",
+      "default": "./dist/tools/collections/index.js"
+    },
+    "./tools/dom": {
+      "types": "./dist/tools/dom/index.d.ts",
+      "default": "./dist/tools/dom/index.js"
+    },
+    "./tools/generation": {
+      "types": "./dist/tools/generation/index.d.ts",
+      "default": "./dist/tools/generation/index.js"
+    },
+    "./tools/numbers": {
+      "types": "./dist/tools/numbers/index.d.ts",
+      "default": "./dist/tools/numbers/index.js"
+    },
+    "./tools/pdf": {
+      "types": "./dist/tools/pdf/index.d.ts",
+      "default": "./dist/tools/pdf/index.js"
+    },
+    "./tools/random": {
+      "types": "./dist/tools/random/index.d.ts",
+      "default": "./dist/tools/random/index.js"
+    },
+    "./*.mjs": {
+      "default": "./dist/*.mjs"
+    },
+    "./*.js": {
+      "default": "./dist/*.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "DOCS.md",
+    "LICENSE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p audit/tsconfig.json",
+    "test": "bun test audit/tests",
+    "bench:frame": "bun run audit/src/frame-bench.ts",
+    "bench:tree-shake": "bun run audit/src/tree-shake.ts",
+    "demo:webgpu": "bun run audit/src/webgpu-demo.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "playwright-core": "^1.65.1",
+    "typescript": "5.9.3"
+  }
+}

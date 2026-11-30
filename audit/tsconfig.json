@@ -1,0 +1,9 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "types": ["bun"]
+    },
+    // The tests run under Bun, which strips types; their fake canvas is deliberately partial, so they
+    // are checked by running them rather than by tsc.
+    "include": ["src/**/*.ts", "bench/**/*.ts"]
+}

@@ -1,11 +1,14 @@
-export * from "./game";
-export * from "./generateMaterial";
+// Global polyfills and markers live in one module, so that part imports stay side-effect free.
+import "./setup";
 
-// RENDERERS
-export * from "./renderers";
+// GEOMETRY
+export * from "./geometry";
 
 // LAYOUT
 export * from "./layout";
+
+// REALTIME DRAWING (components + WebGPU sprite batch, no document pipeline)
+export * from "./draw";
 
 // SETTINGS
 export * from "./settings"
@@ -13,8 +16,8 @@ export * from "./settings"
 // TOOLS
 export * from "./tools";
 
-// GEOMETRY
-export * from "./geometry";
+// RENDERERS
+export * from "./renderers";
 
-// @ts-ignore
-window.PQ_GAMES = {};
+export * from "./game";
+export * from "./generateMaterial";

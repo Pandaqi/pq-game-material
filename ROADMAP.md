@@ -2,6 +2,10 @@
 
 This framework grew organically over many years, adding all the features I needed in practice. A large V1 -> V2 rewrite cleaned up the code immensely, but I mostly stuck to the same API and features to make the rewrite managable. The items below are therefore mostly optimization and code architecture improvements, none of which are "essential".
 
+
+
+
+
 ## Features
 
 * LAYOUT: support setLineDash / dotted strokes
@@ -11,10 +15,6 @@ This framework grew organically over many years, adding all the features I neede
 
 * **Mark things as /* @__PURE__ */** to help ESBuild. (This is only for _pure function invocations_. In other words, at the moment a function is called, and that function just returns a value and changes nothing else whatever the case, you can mark it pure.)
 * REFACTOR by **breaking pq-games into standalone sub-libraries**.
-* LayoutOperation
-  * Break down into smaller submodules (e.g. pos/rot/scale collected in one _transform_ thing), so we only initialize/create what we actually use and need, and applying/creating this operation isn't a huge single chunk of code.
-  * Create "function chain/builder" type of constructor => `layoutOperation.pos(xx).rot(yy).pivot(zz)` (Maybe use a LayoutOperationBuilder object as in-between to keep this functionality nicely separated)
-  * IMPLEMENT the `_debug.layoutOperation` setting (which should be giving far more insight into what it's doing when something goes wrong)
 
 ## Tests / Dev
 
@@ -26,17 +26,15 @@ Then, do more rigorous tests/checks for ...
 * [PossiblyFixed] FIX: not drawing anything at all when text overflows (if box is too small for text, it gives an error and shows nothing, but I changed it to at least try and draw it)
 * [PossiblyFixed] FIX: If you re-use the same LayoutOperation for multiple ResourceTexts, the text string of _older ones_ bleeds into the new one SOMEHOW? (Noticed at Slippery Slopes word cards, where the `cat` (below, small) somehow used the same text as the main word.)
 
-## Not Fully Implemented
-
-* RendererPandaqi `depth` => because of how HTML Canvas works, actually depth sorting with this renderer might literally be ... impossible.
-* RendererPixi `mask` => just need to read the docs and test
 
 ## Better Performance 
 
 * Fewer local temporary garbage variables => https://www.html5gamedevs.com/topic/3869-what-makes-pixi-faster-than-easel/
 * The caching did seem to help for the OPG system, especially combined with "thumbnailing"
   * Maybe the BATCHING needs to happen within the BoardVisualizer? (Instead of within a ResourceGroup?) => when I create those games, I just use different groups for different elements, and then hand that list of groups to the visualizer to draw _with some delay_?
-* Support RE-ORDERING for better BATCHING.
+* Support RE-ORDERING for better BATCHING or DEPTH SORTING.
+  * Currently, RendererPandaqi `depth` is NOT IMPLEMENTED for that reason => because of how HTML Canvas works, actually depth sorting with this renderer might literally be ... impossible.
+
 
 ## V1 -> V2 Migration Changelog
 

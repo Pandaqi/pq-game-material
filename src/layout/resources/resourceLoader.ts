@@ -1,6 +1,6 @@
 import { Vector2 } from "../../geometry/vector2"
 import type { Renderer } from "../../renderers/renderer"
-import { RendererPandaqi } from "../../renderers/pandaqi/rendererPandaqi"
+import { createRenderer } from "../../renderers/createRenderer"
 import { TextConfig } from "../text/textConfig"
 import { Resource } from "./resource"
 import { ResourceFont } from "./resourceFont"
@@ -29,6 +29,8 @@ export interface ResourceLoadParams
     uniqueKey?: string,
 }
 
+const PROTOCOL_RE = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i; // http://, //cdn…, and anything else that is already a URL
+
 const IMAGE_EXTENSIONS = ["jpg", "jpeg", "webp", "png", "jfif", "avif", "svg"]
 const AUDIO_EXTENSIONS = ["mp3", "ogg", "wav"]
 const VIDEO_EXTENSIONS = ["mp4", "webm"]
@@ -44,6 +46,7 @@ export class ResourceLoader
 
     loadInSequence = false
     onResourceLoaded = (txt:string) => {}
+    onResourceFailed = (txt:string) => { console.error("[ResourceLoader] " + txt); }
 
     fallbackImage : ResourceImage
     fallbackFont : ResourceFont
@@ -53,7 +56,7 @@ export class ResourceLoader
         this.resourcesQueued = {};
         this.resourcesLoaded = {};
         this.resourcesCustom = [];
-        this.renderer = params.renderer ?? new RendererPandaqi();
+        this.renderer = params.renderer ?? createRenderer({ force: "canvas" });
 
         this.base = params.base ?? "";
         if(this.base.slice(-1) != "/") { this.base += "/"; }
@@ -82,7 +85,8 @@ export class ResourceLoader
     {
         for(const pathString of paths)
         {
-            const path = pathString.split(".");
+            const pathStringFull = "_settings." + pathString + ".value";
+            const path = pathStringFull.split(".");
             let val = config;
             for(const elem of path)
             {
@@ -130,9 +134,10 @@ export class ResourceLoader
 
     getExtension(path:string) : string
     {
-        const splitPath = path.split(".");
-        if(splitPath.length <= 1) { return ""; }
-        return splitPath[splitPath.length - 1];
+        const clean = path.replace(/[?#].*$/, "");
+        const idx = clean.lastIndexOf(".");
+        if(idx < 0) { return ""; }
+        return clean.slice(idx + 1).toLowerCase();
     }
 
     isImage(path:string) : boolean
@@ -155,6 +160,26 @@ export class ResourceLoader
         return FONT_EXTENSIONS.includes(this.getExtension(path));
     }
 
+    // Joins the way the page's other asset paths resolve: `base` + `path`, with exactly one slash between
+    // them and any doubled slash inside the path collapsed. A declared absolute path (a leading "/" or a
+    // full URL) is still appended to the base, because that is how these paths have always been written
+    // (`base: "/game/assets/"` + `path: "/fonts/x.woff2"`). The old `replaceAll("//", "/")` did the same
+    // thing by accident and also mangled `https://` into `https:/`.
+    resolvePath(path:string, useAbsolutePath = false) : string
+    {
+        if(useAbsolutePath || PROTOCOL_RE.test(path) || path.startsWith("data:") || path.startsWith("blob:"))
+        {
+            return path;
+        }
+
+        const base = this.base.replace(/\/+$/, "");
+        const relative = path.replace(/^\/+/, "");
+        if(!base) { return path; }
+
+        const joined = `${base}/${relative}`;
+        return joined.replace(/(^|[^:/])\/{2,}/g, "$1/");
+    }
+
     addResource(id:string, res:Resource)
     {
         this.resourcesLoaded[id] = res;
@@ -164,8 +189,8 @@ export class ResourceLoader
     {
         // manipulate path to get both the FULL path (correctly) + the individual FILENAME
         const originalPath = params.path ?? "";
-        let path = params.useAbsolutePath ? params.path : this.base + originalPath;
-        path = path.replaceAll("//", "/"); // to prevent any silly shenanigans with trailing slashes
+        let path = this.resolvePath(originalPath, params.useAbsolutePath);
+        const extension = this.getExtension(originalPath);
 
         const key = (params.id ?? params.key) ?? id;
 
@@ -181,22 +206,39 @@ export class ResourceLoader
             path = URL.createObjectURL(this.resourcesCustom[customResourceIndex]);
         }
 
-        // load images as needed
-        if(this.isImage(pathOriginal))
+        // load images as needed (the extension is computed once above instead of once per type check)
+        if(IMAGE_EXTENSIONS.includes(extension))
         {
             const img = new Image();
-            img.src = path;
-            await this.cacheLoadedImage(key, params, img);
-            this.onResourceLoaded("Image (" + fileName + ")");
-            if(!this.fallbackImage) { this.fallbackImage = this.resourcesLoaded[id] as ResourceImage; }
+            const loaded = await new Promise<boolean>((resolve) =>
+            {
+                img.onload = () => { resolve(true); };
+                img.onerror = () => { this.onResourceFailed("Image (" + fileName + ") at " + path); resolve(false); };
+                img.src = path;
+            });
+
+            // a broken image must not silently draw as a blank/fallback image
+            if(loaded)
+            {
+                await this.cacheLoadedImage(key, params, img);
+                this.onResourceLoaded("Image (" + fileName + ")");
+                if(!this.fallbackImage) { this.fallbackImage = this.resourcesLoaded[id] as ResourceImage; }
+            }
         }
 
         // load fonts as needed
-        if(this.isFont(pathOriginal))
+        if(FONT_EXTENSIONS.includes(extension))
         {
             const textConfig = params.textConfig ? params.textConfig.getFontFaceDescriptors() : {};
             const fontFile = new FontFace(key, "url('" + path + "')", textConfig);
-            const f = await fontFile.load()
+            let f : FontFace;
+            try {
+                f = await fontFile.load();
+            } catch(err:any) {
+                // drawing text with a silent fallback font would corrupt every card, so this stays fatal
+                this.onResourceFailed("Font (" + fileName + ") at " + path + ": " + (err?.message ?? err));
+                throw err;
+            }
             this.cacheLoadedFont(key, params, f);
             this.onResourceLoaded("Font (" + fileName + ")");
             if(!this.fallbackFont) { this.fallbackFont = this.resourcesLoaded[id] as ResourceFont; }
@@ -232,6 +274,7 @@ export class ResourceLoader
 
     setCustomResources(data:FileList)
     {
-        this.resourcesCustom = Array.from(data);
+        // a config without the (Custom) Assets setting passes nothing at all
+        this.resourcesCustom = data ? Array.from(data) : [];
     }
 }

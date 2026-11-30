@@ -29,7 +29,7 @@ export default class ResourceText extends Resource
             return;
         }
 
-        this.text = params.text.toString() ?? "";
+        this.text = (params.text ?? "").toString();
         this.textConfig = params.textConfig ?? new TextConfig();
     }
     
@@ -40,7 +40,7 @@ export default class ResourceText extends Resource
     }
 
     /* The `to` functions */
-    toCanvas(canv:CanvasLike = null, op:LayoutOperation = null)
+    toCanvas(canv:CanvasLike = null, op:LayoutOperation = new LayoutOperation())
     {
         if(canv instanceof CanvasRenderingContext2D) { canv = canv.canvas; }
         op.resource = this;
@@ -66,7 +66,9 @@ export default class ResourceText extends Resource
         const canv = createCanvas({ size: operation.size });
         const ctx = canv.getContext("2d");
         operation.setFillAndStrokeOnContext(ctx);
-        drawTextToCanvas(canv, operation);
+        // the text is drawn directly here, not through the renderer, so the debug flag must be
+        // passed explicitly; setting it on `renderer` alone never reached drawTextToCanvas
+        drawTextToCanvas(canv, operation, helpers.debugText ?? false);
         return new helpers.sprite(helpers.texture.from(canv));
     }
 
