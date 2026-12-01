@@ -2,3 +2,6 @@ node_modules/
 dist/
 audit-artifacts/
 *.tgz
+
+docs/.vitepress/dist
+docs/.vitepress/cache

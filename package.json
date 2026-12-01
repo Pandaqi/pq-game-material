@@ -155,11 +155,15 @@
     "bench:tree-shake": "bun run audit/src/tree-shake.ts",
     "predemo:webgpu": "bun run scripts/require-dist.mjs",
     "demo:webgpu": "bun run audit/src/webgpu-demo.ts",
-    "prepublishOnly": "bun run build"
+    "prepublishOnly": "bun run build",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "playwright-core": "^1.65.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitepress": "^1.6.4"
   }
 }
