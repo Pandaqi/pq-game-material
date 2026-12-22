@@ -1,8 +1,8 @@
 import { Vector2 } from "../../geometry/vector2";
 import { fitSizeAndKeepRatio } from "../../tools/numbers/bounds";
-import type { ResourceImage } from "../resources/resourceImage";
-import type { ResourceShape } from "../resources/resourceShape";
-import type { ResourceText } from "../resources/resourceText";
+import type { ResourceImage } from "../resources/resource-image";
+import type { ResourceShape } from "../resources/resource-shape";
+import type { ResourceText } from "../resources/resource-text";
 import { TextBoxMetrics, calculateTextMetrics } from "../text/metrics";
 import type { ResourceLike } from "./types";
 

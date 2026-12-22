@@ -1,5 +1,5 @@
 import { resetDrawCache } from "../cache";
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 /* Fill and stroke for `entity.shape` (any Path2D).
  *

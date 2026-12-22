@@ -1,4 +1,4 @@
 export * from "./grid";
-export * from "./lineGraph";
-export * from "./vector2Graph";
+export * from "./line-graph";
+export * from "./vector2-graph";
 export * from "./pathfinding";

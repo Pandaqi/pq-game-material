@@ -1,6 +1,6 @@
 import type { Vector2 } from "../geometry/vector2";
-import type { MapperPreset, ItemSize } from "../layout/gridMapper";
-import { ResourceLoadParams, ResourceLoader } from "../layout/resources/resourceLoader";
+import type { MapperPreset, ItemSize } from "../layout/grid-mapper";
+import { ResourceLoadParams, ResourceLoader } from "../layout/resources/resource-loader";
 import { MaterialVisualizer } from "../renderers";
 import type { Renderer } from "../renderers/renderer";
 import { mergeObjects } from "../tools/collections/converters";

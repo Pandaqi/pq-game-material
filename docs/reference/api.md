@@ -96,5 +96,4 @@ Used everywhere for sizes and positions: `.x`, `.y`, `.clone()`, `.add()`, `.sub
 | `@pandaqi/pq-game-material/geometry` | Vectors, shapes, graphs, paths. |
 | `@pandaqi/pq-game-material/layout` | Canvas, colour, grid, text layout. |
 | `@pandaqi/pq-game-material/renderers` | `MaterialVisualizer` and the renderer factory. |
-| `@pandaqi/pq-game-material/tools/pdf` | PDF helpers. |
-| `@pandaqi/pq-game-material/tools/pdf/jspdfLoader` | `setJsPdfUrl`. |
+| `@pandaqi/pq-game-material/tools/pdf` | PDF builder and page-size helpers. |

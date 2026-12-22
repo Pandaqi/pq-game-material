@@ -1,7 +1,7 @@
 import { Rectangle } from "../../geometry/shapes/rectangle";
-import { LayoutOperation } from "../layoutOperation";
-import type { ResourceGroup } from "../resources/resourceGroup";
-import { ResourceShape } from "../resources/resourceShape";
+import { LayoutOperation } from "../layout-operation";
+import type { ResourceGroup } from "../resources/resource-group";
+import { ResourceShape } from "../resources/resource-shape";
 import { Vector2 } from "../../geometry/vector2";
 
 export const strokeCanvas = (ctx:CanvasRenderingContext2D|HTMLCanvasElement, color:string, width:number) =>

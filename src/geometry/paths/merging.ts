@@ -1,6 +1,6 @@
 import type { Path } from "../path";
 import { Vector2 } from "../vector2";
-import { PathCommand, PointPath } from "./pointPath";
+import { PathCommand, PointPath } from "./point-path";
 import { getFirstPathElement, getLastPathElement } from "./tools";
 
 export const pointListToPathPoints = (points:Vector2[]|PointPath[]) : PointPath[] =>

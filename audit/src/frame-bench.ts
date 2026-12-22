@@ -67,7 +67,7 @@ const buildBundle = async () =>
     // pandaqi-studio/node_modules; the old source-folder alias is gone.
 
     const result = await Bun.build({
-        entrypoints: [join(auditDir, "bench", "frameBenchEntry.ts")],
+        entrypoints: [join(auditDir, "bench", "frame-bench-entry.ts")],
         outdir: siteDir,
         naming: "bench.js",
         target: "browser",

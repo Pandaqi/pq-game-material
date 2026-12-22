@@ -19,6 +19,6 @@ This is the framework behind every print-and-play Pandaqi game. It is generic en
 - [Submodules](/guide/submodules) — using the drawing or geometry code on its own.
 - [Configuration](/reference/configuration) — every key.
 
-## One file is fetched at runtime
+## No PDF library to fetch
 
-jsPDF, about 350 KB, the first time a PDF is built. The default URL is `/lib/pq-game-material/tools/pdf/jspdf.js`, so the host has to serve that file, or you point `setJsPdfUrl()` at your own copy. Everything else is plain ES modules with no dependencies.
+PDFs are written by the bundled `@pandaqi/pq-webprint` library, so nothing extra is fetched when a PDF is built. The only runtime file is Pixi (~790 KB), loaded when you use `RendererPixi`.

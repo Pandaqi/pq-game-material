@@ -1,2 +1,2 @@
-export * from "./drawBlurryRectangle";
-export * from "./transformationMatrix";
+export * from "./draw-blurry-rectangle";
+export * from "./transformation-matrix";

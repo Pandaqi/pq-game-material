@@ -1,4 +1,4 @@
-import { FeedbackNode } from "../tools/dom/feedbackNode";
+import { FeedbackNode } from "../tools/dom/feedback-node";
 import { GameConfig, ensureConfigProperties } from "./configuration";
 import { convertSettingsToHTML, foldGroup, unfoldGroup } from "./html";
 import { applySettingsValues, resetSettings } from "./read";

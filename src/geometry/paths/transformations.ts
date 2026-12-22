@@ -1,6 +1,6 @@
 import { Dims } from "../dims";
 import { getClosestPointOnLine } from "../distances";
-import { lineIntersectsLine } from "../intersection/pathIntersectsPath";
+import { lineIntersectsLine } from "../intersection/path-intersects-path";
 import { Vector2 } from "../vector2";
 import type { PathLike } from "../path";
 import { Line } from "../shapes/line";

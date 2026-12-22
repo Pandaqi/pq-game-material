@@ -1,6 +1,6 @@
 import { Dims } from "../dims"
-import { Vector2Graph } from "../graphs/vector2Graph"
-import { lineIntersectsLineRaw } from "../intersection/pathIntersectsPath"
+import { Vector2Graph } from "../graphs/vector2-graph"
+import { lineIntersectsLineRaw } from "../intersection/path-intersects-path"
 import { Path } from "../path"
 import { Vector2 } from "../vector2"
 

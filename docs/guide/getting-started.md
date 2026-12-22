@@ -59,15 +59,9 @@ The global build exposes the whole API as `PQ_GAME_MATERIAL`.
 
 The library inserts the settings interface into the page and replaces the Generate button with a progress label while it works. You do not provide a container; it builds its own.
 
-## Serving jsPDF
+## PDF export needs no extra file
 
-The library fetches one file at runtime, the first time a PDF is built:
-
-```
-/lib/pq-game-material/tools/pdf/jspdf.js
-```
-
-Copy `dist/tools/pdf/jspdf.js` there, or call `setJsPdfUrl()` before the first export. A page that draws without exporting never fetches it.
+PDFs are written by the bundled `@pandaqi/pq-webprint` library, so there is no PDF file to serve or loader to configure.
 
 ## Hugo
 

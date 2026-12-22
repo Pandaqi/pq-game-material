@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { Vector2 } from "@pandaqi/pq-game-material/geometry/vector2";
-import { LayoutOperation } from "@pandaqi/pq-game-material/layout/layoutOperation";
-import { TextAlign, TextConfig } from "@pandaqi/pq-game-material/layout/text/textConfig";
+import { LayoutOperation } from "@pandaqi/pq-game-material/layout/layout-operation";
+import { TextAlign, TextConfig } from "@pandaqi/pq-game-material/layout/text/text-config";
 import { getSetting } from "@pandaqi/pq-game-material/settings/configuration";
 import { Configurator } from "@pandaqi/pq-game-material/settings/configurator";
 

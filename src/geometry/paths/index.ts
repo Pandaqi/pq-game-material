@@ -1,7 +1,7 @@
 // Top-Level
-export * from "./pathAdvanced";
-export * from "./pointPath";
-export * from "./pathFollower";
+export * from "./path-advanced";
+export * from "./point-path";
+export * from "./path-follower";
 
 // > Operations 
 export * from "./transformations";

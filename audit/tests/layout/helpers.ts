@@ -1,6 +1,6 @@
 import "../text/setup";
 
-import { FakeCanvas, FakeCanvasContext2D, FakeElement } from "../text/fakeCanvas";
+import { FakeCanvas, FakeCanvasContext2D, FakeElement } from "../text/fake-canvas";
 import { Rectangle, ResourceImage, ResourceShape, Vector2 } from "./lib";
 
 export { FakeCanvas, FakeCanvasContext2D, FakeElement };

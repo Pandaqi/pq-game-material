@@ -3,7 +3,7 @@
  * Realtime sprites go through `createSpriteRenderer` (WebGPU when the machine has an adapter, the
  * canvas drawer otherwise). The document pipeline stays on `createRenderer`, which is canvas.
  *
- *     import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvasDrawer";
+ *     import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvas-drawer";
  *     import { transformComponent } from "@pandaqi/pq-game-material/draw/components/transform";
  *     import { spriteComponent } from "@pandaqi/pq-game-material/draw/components/sprite";
  *
@@ -19,9 +19,9 @@ export * from "./matrix";
 export * from "./entity";
 export * from "./cache";
 export * from "./measure";
-export * from "./canvasDrawer";
+export * from "./canvas-drawer";
 export * from "./presets";
-export * from "./spriteRenderer";
+export * from "./sprite-renderer";
 
 export * from "./components/transform";
 export * from "./components/effects";
@@ -30,4 +30,4 @@ export * from "./components/shape";
 export * from "./components/text";
 export * from "./components/container";
 
-export * from "./webgpu/spriteBatch";
+export * from "./webgpu/sprite-batch";

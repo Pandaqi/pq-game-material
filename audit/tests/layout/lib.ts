@@ -2,28 +2,28 @@
 // built package, so point these at `../../../src/...` to test uncommitted sources instead.
 const LIB = "@pandaqi/pq-game-material";
 
-export { LayoutOperation } from "@pandaqi/pq-game-material/layout/layoutOperation";
-export { LayoutOperationBuilder } from "@pandaqi/pq-game-material/layout/operation/layoutOperationBuilder";
-export { RendererPandaqi } from "@pandaqi/pq-game-material/renderers/pandaqi/rendererPandaqi";
-export { RendererPandaqiWebGPU } from "@pandaqi/pq-game-material/renderers/pandaqi/rendererPandaqiWebGPU";
-export { RendererPixi } from "@pandaqi/pq-game-material/renderers/pixi/rendererPixi";
-export { MaterialVisualizer } from "@pandaqi/pq-game-material/renderers/materialVisualizer";
-export { ResourceShape } from "@pandaqi/pq-game-material/layout/resources/resourceShape";
-export { ResourceImage } from "@pandaqi/pq-game-material/layout/resources/resourceImage";
-export { ResourceGroup } from "@pandaqi/pq-game-material/layout/resources/resourceGroup";
-export { ResourceText } from "@pandaqi/pq-game-material/layout/resources/resourceText";
+export { LayoutOperation } from "@pandaqi/pq-game-material/layout/layout-operation";
+export { LayoutOperationBuilder } from "@pandaqi/pq-game-material/layout/operation/layout-operation-builder";
+export { RendererPandaqi } from "@pandaqi/pq-game-material/renderers/pandaqi/renderer-pandaqi";
+export { RendererPandaqiWebGPU } from "@pandaqi/pq-game-material/renderers/pandaqi/renderer-pandaqi-web-gpu";
+export { RendererPixi } from "@pandaqi/pq-game-material/renderers/pixi/renderer-pixi";
+export { MaterialVisualizer } from "@pandaqi/pq-game-material/renderers/material-visualizer";
+export { ResourceShape } from "@pandaqi/pq-game-material/layout/resources/resource-shape";
+export { ResourceImage } from "@pandaqi/pq-game-material/layout/resources/resource-image";
+export { ResourceGroup } from "@pandaqi/pq-game-material/layout/resources/resource-group";
+export { ResourceText } from "@pandaqi/pq-game-material/layout/resources/resource-text";
 export { Rectangle } from "@pandaqi/pq-game-material/geometry/shapes/rectangle";
 export { Circle } from "@pandaqi/pq-game-material/geometry/shapes/circle";
 export { Path } from "@pandaqi/pq-game-material/geometry/path";
 export { Dims } from "@pandaqi/pq-game-material/geometry/dims";
 export { Vector2 } from "@pandaqi/pq-game-material/geometry/vector2";
 export { Color } from "@pandaqi/pq-game-material/layout/color/color";
-export { ColorLike } from "@pandaqi/pq-game-material/layout/color/colorLike";
-export { DropShadowEffect } from "@pandaqi/pq-game-material/layout/effects/dropShadowEffect";
-export { LayoutEffect } from "@pandaqi/pq-game-material/layout/effects/layoutEffect";
+export { ColorLike } from "@pandaqi/pq-game-material/layout/color/color-like";
+export { DropShadowEffect } from "@pandaqi/pq-game-material/layout/effects/drop-shadow-effect";
+export { LayoutEffect } from "@pandaqi/pq-game-material/layout/effects/layout-effect";
 export { StrokeAlign, StrokeType } from "@pandaqi/pq-game-material/layout/values";
-export { TransformationMatrix } from "@pandaqi/pq-game-material/layout/tools/transformationMatrix";
-export { TextConfig } from "@pandaqi/pq-game-material/layout/text/textConfig";
+export { TransformationMatrix } from "@pandaqi/pq-game-material/layout/tools/transformation-matrix";
+export { TextConfig } from "@pandaqi/pq-game-material/layout/text/text-config";
 export { Container, Graphics, Sprite, Texture } from "@pandaqi/pq-game-material/renderers/pixi/pixi.mjs";
 
 export const LIB_PATH = LIB;

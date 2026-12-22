@@ -1,4 +1,4 @@
-import { ItemSize } from "../layout/gridMapper";
+import { ItemSize } from "../layout/grid-mapper";
 import { PageSides, PageSize } from "../tools/pdf/tools";
 import type { GameConfig } from "./configuration";
 import { SettingConfig, SettingType } from "./nodes";

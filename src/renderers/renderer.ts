@@ -1,8 +1,8 @@
 import type { Vector2 } from "../geometry/vector2";
-import type { ResourceGroup } from "../layout/resources/resourceGroup";
-import { ResourceImage, CanvasLike } from "../layout/resources/resourceImage";
-import type { ResourceLoadParams } from "../layout/resources/resourceLoader";
-import type { LayoutOperation } from "../layout/layoutOperation";
+import type { ResourceGroup } from "../layout/resources/resource-group";
+import { ResourceImage, CanvasLike } from "../layout/resources/resource-image";
+import type { ResourceLoadParams } from "../layout/resources/resource-loader";
+import type { LayoutOperation } from "../layout/layout-operation";
 import type { Resource } from "../layout/resources/resource";
 
 interface RendererDrawFinishParams

@@ -42,7 +42,7 @@ const ENTRIES:Entry[] = [
         id: "drawer-sprite",
         label: "drawer + transform + sprite",
         note: "the smallest realtime drawer a sprite game needs",
-        code: `import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvasDrawer";
+        code: `import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvas-drawer";
 import { transformComponent } from "@pandaqi/pq-game-material/draw/components/transform";
 import { spriteComponent } from "@pandaqi/pq-game-material/draw/components/sprite";
 const drawer = createCanvasDrawer(null, [transformComponent, spriteComponent]);
@@ -65,7 +65,7 @@ const drawer = createCanvasDrawer(null, [transformComponent, spriteComponent]);
         id: "webgpu-batch",
         label: "`WebGPUSpriteBatch` alone",
         note: "the GPU path without the canvas components",
-        code: `import { WebGPUSpriteBatch } from "@pandaqi/pq-game-material/draw/webgpu/spriteBatch";\n(globalThis as any).__pq = WebGPUSpriteBatch;\n`,
+        code: `import { WebGPUSpriteBatch } from "@pandaqi/pq-game-material/draw/webgpu/sprite-batch";\n(globalThis as any).__pq = WebGPUSpriteBatch;\n`,
     },
 ];
 

@@ -35,22 +35,9 @@ import { loadGame, Vector2, MaterialVisualizer } from "@pandaqi/pq-game-material
 
 This imports `./setup`, which adds a `structuredClone` fallback for old Safari and creates the `window.PQ_GAME_MATERIAL` marker. If you only use one submodule, avoid the barrel and those side effects never run.
 
-## The one runtime file
+## The PDF writer
 
-jsPDF is not an import. It is fetched by URL the first time a PDF is built, so that a page which only draws cards never downloads a PDF library. The default URL is:
-
-```
-/lib/pq-game-material/tools/pdf/jspdf.js
-```
-
-Serve `dist/tools/pdf/jspdf.js` there, or point the loader somewhere else before the first export:
-
-```js
-import { setJsPdfUrl } from "@pandaqi/pq-game-material/tools/pdf/jspdfLoader";
-setJsPdfUrl("/vendor/jspdf.js");
-```
-
-The WebGPU renderer is part of the bundle; only jsPDF is fetched separately.
+PDFs are written by the bundled `@pandaqi/pq-webprint` package, so there is no PDF library to fetch and no loader to configure. `PdfBuilder.create()` stays async and `addImage()`/`downloadPDF()` return Promises because each page is encoded and appended as it arrives.
 
 ## Using it with pq-rulebook
 

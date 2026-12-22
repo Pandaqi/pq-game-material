@@ -5,7 +5,7 @@ import { ASCENT, CHAR, DESCENT, LINE, newContext, SPACE, cfg, draw, drawTextToCa
 import { calculateTextMetrics, fitTextSizeToBox, TextAlign, TextConfig, Vector2 } from "./lib";
 
 // The layout half of the text system: where does a line end up, and what size is the text block?
-// Every number below follows from the deterministic canvas in `fakeCanvas.ts` (8px per character at
+// Every number below follows from the deterministic canvas in `fake-canvas.ts` (8px per character at
 // size 16), so a failure means the layout math changed, not that a font rendered differently.
 
 describe("single line placement", () => {

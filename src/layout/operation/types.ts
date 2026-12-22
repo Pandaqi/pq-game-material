@@ -1,16 +1,16 @@
 import type { Vector2 } from "../../geometry/vector2";
 import type { Path } from "../../geometry/path";
 import type { Renderer } from "../../renderers/renderer";
-import type { ColorLikeValue } from "../color/colorLike";
+import type { ColorLikeValue } from "../color/color-like";
 import type { Color } from "../color/color";
-import type { LayoutEffect } from "../effects/layoutEffect";
-import type { ResourceBox } from "../resources/resourceBox";
-import type { ResourceGroup } from "../resources/resourceGroup";
-import type { ResourceImage } from "../resources/resourceImage";
-import type { ResourceShape } from "../resources/resourceShape";
-import type { ResourceText } from "../resources/resourceText";
+import type { LayoutEffect } from "../effects/layout-effect";
+import type { ResourceBox } from "../resources/resource-box";
+import type { ResourceGroup } from "../resources/resource-group";
+import type { ResourceImage } from "../resources/resource-image";
+import type { ResourceShape } from "../resources/resource-shape";
+import type { ResourceText } from "../resources/resource-text";
 import type { StrokeAlign, StrokeType } from "../values";
-import type { LayoutOperation } from "../layoutOperation";
+import type { LayoutOperation } from "../layout-operation";
 
 export type ResourceLike = ResourceImage|ResourceShape|ResourceText|ResourceBox|ResourceGroup
 

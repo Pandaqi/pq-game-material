@@ -1,4 +1,4 @@
-import { createCanvasDrawer, type CanvasDrawer, type DrawComponent } from "./canvasDrawer";
+import { createCanvasDrawer, type CanvasDrawer, type DrawComponent } from "./canvas-drawer";
 import { transformComponent } from "./components/transform";
 import { effectsComponent } from "./components/effects";
 import { spriteComponent } from "./components/sprite";

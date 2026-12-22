@@ -1,5 +1,5 @@
-import { TextChunk, TextChunkBreak, TextChunkImage, TextChunkStyle, TextChunkText } from "./textChunk";
-import { TextWeight, TextStyle, TextVariant, TextConfig, TextTransform, TextAnchor } from "./textConfig";
+import { TextChunk, TextChunkBreak, TextChunkImage, TextChunkStyle, TextChunkText } from "./text-chunk";
+import { TextWeight, TextStyle, TextVariant, TextConfig, TextTransform, TextAnchor } from "./text-config";
 import { getDefaultInlineImageSize } from "./tools";
 
 export const parseTextString = (text:string, config:TextConfig) : TextChunk[] =>

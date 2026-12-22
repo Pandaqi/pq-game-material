@@ -19,7 +19,7 @@ const main = async () =>
     mkdirSync(outDir, { recursive: true });
 
     const result = await Bun.build({
-        entrypoints: [join(auditDir, "bench", "demoEntry.ts")],
+        entrypoints: [join(auditDir, "bench", "demo-entry.ts")],
         outdir: outDir,
         naming: "demo.js",
         target: "browser",

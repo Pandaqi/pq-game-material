@@ -1,6 +1,6 @@
 import { Bounds } from "../../tools/numbers/bounds";
-import { LineGraph } from "./lineGraph";
-import { Vector2Graph } from "./vector2Graph";
+import { LineGraph } from "./line-graph";
+import { Vector2Graph } from "./vector2-graph";
 
 export class PriorityItem 
 {

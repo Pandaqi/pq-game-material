@@ -3,7 +3,7 @@ import "./setup";
 import { describe, expect, test } from "bun:test";
 import { ASCENT, CHAR, DESCENT, cfg, draw, drawDirect, LayoutOperation, metrics, res, textWidth } from "./helpers";
 import { Color, TextAlign, TextConfig, TextTransform, TextVariant, TextWeight, Vector2 } from "./lib";
-import { measureWidth } from "./fakeCanvas";
+import { measureWidth } from "./fake-canvas";
 
 // Rich text: the tags that the parser understands, and whether measuring and drawing agree.
 // A mismatch here is the classic bug: text is measured with one font/size and drawn with another,

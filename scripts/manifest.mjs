@@ -7,7 +7,6 @@
  * `BUNDLE_FILE` is the standalone <script> build, written by `bun build` rather than copied.
  */
 export const STATIC_FILES = [
-    ["src/tools/pdf/jspdf.js", "tools/pdf/jspdf.js"],
     ["src/renderers/pixi/pixi.mjs", "renderers/pixi/pixi.mjs"],
     ["src/renderers/pixi/pixi-filters.mjs", "renderers/pixi/pixi-filters.mjs"],
 ];

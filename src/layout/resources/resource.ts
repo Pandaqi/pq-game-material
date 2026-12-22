@@ -1,5 +1,5 @@
-import { LayoutOperation } from "../layoutOperation";
-import type { CanvasLike } from "./resourceImage";
+import { LayoutOperation } from "../layout-operation";
+import type { CanvasLike } from "./resource-image";
 
 export class Resource
 {

@@ -20,4 +20,4 @@ export * from "./tools";
 export * from "./renderers";
 
 export * from "./game";
-export * from "./generateMaterial";
+export * from "./generate-material";

@@ -1,2 +1,2 @@
-export * from "./pdfBuilder";
+export * from "./pdf-builder";
 export * from "./tools";

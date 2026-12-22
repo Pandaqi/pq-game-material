@@ -37,7 +37,7 @@ Every module is reachable on its own as well, which is how a page that needs one
 
 Check the [Documentation](DOCS.md) for all the details. The configuration you pass into that function decides basically everything. Always look there first for features you need.
 
-Two files are fetched by URL, and only when they are actually needed: jsPDF (~350 KB) when a PDF is built, and Pixi (~790 KB) when a `RendererPixi` draws. They ship in `dist/` under `tools/pdf/jspdf.js` and `renderers/pixi/`, so the host must serve them, or point `setJsPdfUrl()` / the renderer's `pixiUrl` at its own copies. Everything else is plain ES modules with no runtime dependencies.
+PDFs are written by the small bundled `@pandaqi/pq-webprint` library: no PDF library is downloaded or fetched at runtime. The one file fetched by URL is Pixi (~790 KB), only when a `RendererPixi` draws. It ships in `dist/` under `renderers/pixi/`, so the host must serve it, or point the renderer's `pixiUrl` at its own copy. Everything else is plain ES modules.
 
 ## What Can It Do?
 
@@ -80,7 +80,7 @@ bun run test        # unit tests
 ```
 
 `audit/` holds the unit tests and the benchmarks (realtime frames, tree shaking, the WebGPU demo); see
-[audit/README.md](audit/README.md). [`.github/workflows/audit.yml`](.github/workflows/audit.yml) runs the
+[audit/readme.md](audit/readme.md). [`.github/workflows/audit.yml`](.github/workflows/audit.yml) runs the
 checks on every push.
 
 [A GitHub Actions workflow](.github/workflows/release.yml) publishes a release: run **Release** in the Actions tab, pick a version bump, and it tags the commit, publishes `@pandaqi/pq-game-material` to npm and creates a GitHub release with the browser bundle attached. It needs one repository secret, `NPM_TOKEN`.

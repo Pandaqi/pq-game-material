@@ -1,11 +1,11 @@
 import { Dims } from "../../geometry/dims"
 import { Vector2 } from "../../geometry/vector2"
 import { createContext } from "../canvas/creators"
-import { ResourceText } from "../resources/resourceText"
-import { LineData } from "./lineData"
+import { ResourceText } from "../resources/resource-text"
+import { LineData } from "./line-data"
 import { parseTextMeasured } from "./parser"
-import { TextChunk, TextChunkBreak } from "./textChunk"
-import { TextAlign, TextConfig } from "./textConfig"
+import { TextChunk, TextChunkBreak } from "./text-chunk"
+import { TextAlign, TextConfig } from "./text-config"
 import { hasVisibleText } from "./tools"
 
 export interface TextBoxMetrics

@@ -3,7 +3,7 @@ import "./setup";
 import { describe, expect, test } from "bun:test";
 import { ASCENT, CHAR, cfg, draw, drawDirect, drawTextToCanvas, LayoutOperation, res } from "./helpers";
 import { Color, drawTextFromResource, StrokeAlign, TextAlign, Vector2 } from "./lib";
-import { measureWidth } from "./fakeCanvas";
+import { measureWidth } from "./fake-canvas";
 
 // The drawing half: what actually reaches the canvas, in which order, at which position.
 

@@ -7,13 +7,13 @@
 const LIB = "@pandaqi/pq-game-material";
 
 export * from "@pandaqi/pq-game-material/layout/text/index";
-export { ResourceText } from "@pandaqi/pq-game-material/layout/resources/resourceText";
-export { ResourceGroup } from "@pandaqi/pq-game-material/layout/resources/resourceGroup";
-export { ResourceImage } from "@pandaqi/pq-game-material/layout/resources/resourceImage";
-export { DropShadowEffect } from "@pandaqi/pq-game-material/layout/effects/dropShadowEffect";
-export { OutlineEffect } from "@pandaqi/pq-game-material/layout/effects/outlineEffect";
-export { LayoutOperation } from "@pandaqi/pq-game-material/layout/layoutOperation";
-export { RendererPandaqi } from "@pandaqi/pq-game-material/renderers/pandaqi/rendererPandaqi";
+export { ResourceText } from "@pandaqi/pq-game-material/layout/resources/resource-text";
+export { ResourceGroup } from "@pandaqi/pq-game-material/layout/resources/resource-group";
+export { ResourceImage } from "@pandaqi/pq-game-material/layout/resources/resource-image";
+export { DropShadowEffect } from "@pandaqi/pq-game-material/layout/effects/drop-shadow-effect";
+export { OutlineEffect } from "@pandaqi/pq-game-material/layout/effects/outline-effect";
+export { LayoutOperation } from "@pandaqi/pq-game-material/layout/layout-operation";
+export { RendererPandaqi } from "@pandaqi/pq-game-material/renderers/pandaqi/renderer-pandaqi";
 export { Vector2 } from "@pandaqi/pq-game-material/geometry/vector2";
 export { Dims } from "@pandaqi/pq-game-material/geometry/dims";
 export { Color } from "@pandaqi/pq-game-material/layout/color/color";

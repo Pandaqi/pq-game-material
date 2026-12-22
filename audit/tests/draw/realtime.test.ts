@@ -3,7 +3,7 @@ import "../text/setup";
 import { describe, expect, test } from "bun:test";
 
 import { copyMatrix, createMatrix, invertMatrix, multiplyMatrix, setEntityMatrix } from "@pandaqi/pq-game-material/draw/matrix";
-import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvasDrawer";
+import { createCanvasDrawer } from "@pandaqi/pq-game-material/draw/canvas-drawer";
 import { FULL_PRESET, SHAPE_PRESET, SPRITE_PRESET } from "@pandaqi/pq-game-material/draw/presets";
 
 /* The realtime drawer only talks to a canvas context through a handful of calls, so these tests use a

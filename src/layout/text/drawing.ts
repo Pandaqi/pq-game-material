@@ -1,15 +1,15 @@
 import { Vector2 } from "../../geometry/vector2";
-import { ColorLike } from "../color/colorLike";
+import { ColorLike } from "../color/color-like";
 import { createContext } from "../canvas/creators";
-import { LayoutOperation } from "../layoutOperation";
-import type { CanvasLike } from "../resources/resourceImage";
-import type { ResourceText } from "../resources/resourceText";
+import { LayoutOperation } from "../layout-operation";
+import type { CanvasLike } from "../resources/resource-image";
+import type { ResourceText } from "../resources/resource-text";
 import { StrokeAlign } from "../values";
-import { LineData } from "./lineData";
+import { LineData } from "./line-data";
 import { calculateTextMetrics, type TextBoxMetrics } from "./metrics";
-import { TextChunkImage, TextChunkStyle, TextChunkText } from "./textChunk";
-import type { TextConfig } from "./textConfig";
-import { TextAnchor } from "./textConfig";
+import { TextChunkImage, TextChunkStyle, TextChunkText } from "./text-chunk";
+import type { TextConfig } from "./text-config";
+import { TextAnchor } from "./text-config";
 
 export const drawTextFromResource = (resource:ResourceText) =>
 {

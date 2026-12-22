@@ -18,13 +18,13 @@ against the built `dist` (run `bun run build` first when it is stale). To cover 
 without a build, point `lib.ts` at the sources instead — `../../../src/layout/text/index`. That is the
 only place that knows where the library lives.
 
-No test dependencies are needed: `fakeCanvas.ts` + `setup.ts` provide a deterministic headless canvas.
+No test dependencies are needed: `fake-canvas.ts` + `setup.ts` provide a deterministic headless canvas.
 If your bunfig preloads a DOM stub, that is fine too — `setup.ts` only fills in what is missing
 (`document`, `HTMLCanvasElement`, `CanvasRenderingContext2D`, `DOMMatrix`, `Path2D`).
 
 ## How the canvas works
 
-`fakeCanvas.ts` implements just enough of the 2D context for text:
+`fake-canvas.ts` implements just enough of the 2D context for text:
 
 * `measureText` returns a fixed width per character (0.5 × font size, 0.25 for narrow characters
   and spaces, 1.0 for wide ones, 0.6 for uppercase), with `actualBoundingBoxAscent = 0.8 × size`
@@ -59,7 +59,7 @@ changed — never that a font happened to be missing.
   at both copies), and inline images inside transformed text. Every placement is compared against the
   operation's own transform, so "the transform was lost / applied twice" cannot pass.
 
-`fakeCanvas.ts` records `drawImage` as well as `fillText`/`strokeText` (top-left after the active
+`fake-canvas.ts` records `drawImage` as well as `fillText`/`strokeText` (top-left after the active
 transform), so image placement inside groups is checked, not just text.
 * `text-perf.test.ts` — one measurement per chunk, zero measurements on a repeat draw, no canvas per
   text box, linear (not quadratic) layout growth, and a deck-sized batch budget. Timings are printed

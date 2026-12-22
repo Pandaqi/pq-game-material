@@ -7,7 +7,7 @@
  *
  *   1. wipe `dist`
  *   2. compile `src/**\/*.ts` to `dist/` as ESM + `.d.ts` (one file per module, so deep imports work)
- *   3. copy the files TypeScript cannot compile (the vendored jsPDF and Pixi modules)
+ *   3. copy the files TypeScript cannot compile (the vendored Pixi modules)
  *   4. point every relative import in the compiled files at its real file, so `dist` is valid ES
  *      modules for a plain module loader as well as for a bundler
  *   5. bundle `dist/index.js` once more as an IIFE, for a page that just wants a <script> tag

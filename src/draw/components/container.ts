@@ -1,6 +1,6 @@
 import { applyMatrixToContext } from "../matrix";
 import { resetDrawCache } from "../cache";
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 /* Draws `entity.children` in this entity's coordinate space.
  *

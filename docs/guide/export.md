@@ -41,7 +41,7 @@ A smaller batch is slower but keeps the page responsive. A larger one finishes s
 
 ## Quality
 
-`_generation.losslessPdf: true` stops jsPDF from compressing the images. The result is sharper and much larger. For a print-and-play game that someone will print at home, compression is usually fine; for a file you sell, it is not.
+`_generation.losslessPdf: true` switches image encoding from JPEG to lossless Flate compression. The result is just as sharp and larger than JPEG, but far smaller than an uncompressed PDF. For a print-and-play game that someone will print at home, compression is usually fine; for a file you sell, it is not.
 
 ## The file
 

@@ -1,5 +1,5 @@
-export * from "./textConfig";
-export * from "./textChunk";
+export * from "./text-config";
+export * from "./text-chunk";
 export * from "./drawing";
 export * from "./tools";
 export * from "./translation";

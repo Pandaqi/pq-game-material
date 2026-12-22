@@ -1,1 +1,1 @@
-export * from "./patternizeGrid";
+export * from "./patternize-grid";

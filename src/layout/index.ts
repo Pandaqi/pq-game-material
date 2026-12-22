@@ -1,7 +1,7 @@
 
-export * from "./layoutOperation";
-export * from "./operation/layoutOperationBuilder";
-export * from "./gridMapper";
+export * from "./layout-operation";
+export * from "./operation/layout-operation-builder";
+export * from "./grid-mapper";
 export * from "./values";
 export * from "./patterns";
 export * from "./tools";

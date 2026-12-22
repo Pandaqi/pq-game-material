@@ -3,7 +3,7 @@ import "./setup";
 import { describe, expect, test } from "bun:test";
 import { cfg, drawDirect, res } from "./helpers";
 import { Vector2 } from "./lib";
-import { getMeasureCount, resetMeasureCount } from "./fakeCanvas";
+import { getMeasureCount, resetMeasureCount } from "./fake-canvas";
 
 // Guards for the two things that made text slow: measuring the same chunk more than once, and
 // re-walking the whole chunk list for every chunk (which made wrapping quadratic).

@@ -1,5 +1,5 @@
 import { getImageHeight, getImageWidth } from "../measure";
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 /* Draws `entity.image`, with spritesheet support.
  *

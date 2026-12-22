@@ -1,6 +1,6 @@
 import "./setup";
 
-import { FakeCanvas, FakeCanvasContext2D, measureWidth, RecordedTextDraw } from "./fakeCanvas";
+import { FakeCanvas, FakeCanvasContext2D, measureWidth, RecordedTextDraw } from "./fake-canvas";
 import { calculateTextMetrics, drawTextToCanvas, LayoutOperation, ResourceText, TextAlign, TextConfig, Vector2 } from "./lib";
 
 export { LayoutOperation, calculateTextMetrics, drawTextToCanvas, ResourceText, TextConfig, Vector2 };

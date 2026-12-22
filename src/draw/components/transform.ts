@@ -1,5 +1,5 @@
 import { applyMatrixToContext } from "../matrix";
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 /* Places the entity: writes its world matrix onto the context.
  *

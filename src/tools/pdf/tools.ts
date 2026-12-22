@@ -1,5 +1,5 @@
 import { Vector2 } from "../../geometry/vector2";
-import { PdfPageConfig } from "./pdfBuilder";
+import { PdfPageConfig } from "./pdf-builder";
 
 export const PDF_DPI = 300.0;
 export const MM_PER_INCH = 25.4;

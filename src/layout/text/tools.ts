@@ -1,7 +1,7 @@
 import { Vector2 } from "../../geometry/vector2";
 import { TextConfig } from ".";
-import { LineData } from "./lineData";
-import { TextChunk, TextChunkBreak, TextChunkImage } from "./textChunk";
+import { LineData } from "./line-data";
+import { TextChunk, TextChunkBreak, TextChunkImage } from "./text-chunk";
 
 export const toTextDrawerImageStrings = (dict:Record<string,any>, resourceKey = "misc", frameKey = "frame") =>
 {

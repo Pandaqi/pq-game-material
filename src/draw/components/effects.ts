@@ -1,4 +1,4 @@
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 /* Alpha, blend mode, canvas filter and shadow.
  *

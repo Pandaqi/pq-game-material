@@ -1,4 +1,4 @@
-import type { DrawComponent } from "../canvasDrawer";
+import type { DrawComponent } from "../canvas-drawer";
 
 const DEFAULT_FONT = "16px sans-serif";
 const DEFAULT_FILL = "#000000";

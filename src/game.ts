@@ -1,4 +1,4 @@
-import { generateMaterial } from "./generateMaterial";
+import { generateMaterial } from "./generate-material";
 import { loadSettings } from "./settings/nodes";
 import { onWindowLoad } from "./tools/dom/tools";
 

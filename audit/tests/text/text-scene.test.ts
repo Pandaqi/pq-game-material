@@ -2,7 +2,7 @@ import "./setup";
 
 import { describe, expect, test } from "bun:test";
 import { ASCENT, CHAR, cfg, newContext, res, textWidth } from "./helpers";
-import { FakeCanvas } from "./fakeCanvas";
+import { FakeCanvas } from "./fake-canvas";
 import {
     Color, DropShadowEffect, LayoutOperation, OutlineEffect, RendererPandaqi, ResourceGroup,
     ResourceImage, ResourceText, StrokeAlign, TextAlign, TextWeight, Vector2,

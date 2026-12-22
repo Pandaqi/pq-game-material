@@ -2,7 +2,7 @@
 // Import this module FIRST in a test file: ES module evaluation follows import order, and pq-game-material
 // touches `DOMMatrix` at module scope.
 
-import { FakeCanvas, FakeCanvasContext2D, FakeElement } from "./fakeCanvas";
+import { FakeCanvas, FakeCanvasContext2D, FakeElement } from "./fake-canvas";
 
 const g = globalThis as any;
 
