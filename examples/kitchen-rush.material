@@ -1,0 +1,16 @@
+# Kitchen Rush
+players => 2..4
+minutes => 20
+page.size => a4 | letter
+
+## cards: actions
+| name | value | text | amount |
+|---|---|---|---|
+| Swap | 2 | Trade your hand with a neighbour. | 4 |
+| Spill the Soup | 5 | Every other player puts their most valuable ingredient back on the market, face up, before you draw two new cards. | 1 |
+
+## cards: ingredients
+| name | value |
+|---|---|
+| Salt | 1 |
+| Saffron | 4 |

@@ -39,6 +39,17 @@ Check the [Documentation](DOCS.md) for all the details. The configuration you pa
 
 PDFs are written by the small bundled `@pandaqi/pq-webprint` library: no PDF library is downloaded or fetched at runtime. The one file fetched by URL is Pixi (~790 KB), only when a `RendererPixi` draws. It ships in `dist/` under `renderers/pixi/`, so the host must serve it, or point the renderer's `pixiUrl` at its own copy. Everything else is plain ES modules.
 
+## A game from a text file
+
+Settings, page sizes and card lists can live in a `.material` file instead of code. Cards wear a shared `.theme` file, so they match the rulebook and its rules aid.
+
+```
+npx @pandaqi/pq-game-material new kitchen-rush
+npx @pandaqi/pq-game-material export kitchen-rush.material
+```
+
+Open `kitchen-rush.html` and press Generate. The format and the commands are in the [agent guide](docs/agent-guide.md).
+
 ## What Can It Do?
 
 What can it _not_ do? ;) 

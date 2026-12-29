@@ -46,7 +46,7 @@ export class MaterialVisualizer<TConfig extends GameConfig = GameConfig>
 
         // Generators copy these flags in setupRenderer(); visualizers created directly (rulebook
         // examples, tooling) would otherwise ignore `_debug.layoutOperation` and `_debug.text`
-        this.renderer.debugLayoutOperation = debugEnabled(config, "layout-operation");
+        this.renderer.debugLayoutOperation = debugEnabled(config, "layoutOperation");
         this.renderer.debugText = debugEnabled(config, "text");
 
         // A config that never went through loadResources/getMaterialDataForRulebook has no loader, and the

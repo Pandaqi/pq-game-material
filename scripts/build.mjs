@@ -122,6 +122,19 @@ run([
     "--minify",
 ]);
 
+console.log(pad("bundle") + "dist/pq-game-material.material.js (IIFE)");
+run([
+    "build", "scripts/material-entry.ts",
+    "--outfile", "dist/pq-game-material.material.js",
+    "--format", "iife",
+    "--target", "browser",
+    "--minify",
+]);
+
+console.log(pad("write") + "dist/schema.json");
+const { materialJsonSchema } = await import("../dist/core/material/schema.js");
+writeFileSync(join(dist, "schema.json"), JSON.stringify(materialJsonSchema(), null, 2), "utf8");
+
 console.log(pad("verify") + "exports, specifiers, folder subpaths, copied files");
 await import("./verify.mjs");
 

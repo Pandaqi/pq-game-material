@@ -1,6 +1,6 @@
 {
   "name": "@pandaqi/pq-game-material",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Generate material for tabletop games (cards, tokens, boards) in the browser and export a print-ready PDF.",
   "type": "module",
   "license": "MIT",
@@ -32,6 +32,16 @@
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json",
+    "./core": {
+      "types": "./dist/entries/core.d.ts",
+      "default": "./dist/entries/core.js"
+    },
+    "./global": "./dist/pq-game-material.global.js",
+    "./material": {
+      "types": "./dist/material/index.d.ts",
+      "default": "./dist/material/index.js"
+    },
+    "./schema": "./dist/schema.json",
     "./draw": {
       "types": "./dist/draw/index.d.ts",
       "default": "./dist/draw/index.js"
@@ -137,9 +147,11 @@
   },
   "files": [
     "dist",
-    "readme.md",
+    "docs/agent-guide.md",
+    "README.md",
+    "CHANGELOG.md",
     "DOCS.md",
-    "LICENSE.md"
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
@@ -158,7 +170,10 @@
     "prepublishOnly": "bun run build",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "vendor": "bun ../../ecosystem/wayward-syntax/scripts/vendor.mjs .",
+    "gen:engine": "bun run scripts/generate-engine.mjs",
+    "check:engine": "bun run scripts/generate-engine.mjs --check"
   },
   "dependencies": {
     "@pandaqi/pq-webprint": "^1.0.0"
@@ -167,6 +182,21 @@
     "@types/bun": "^1.4.5",
     "playwright-core": "^1.65.1",
     "typescript": "5.9.3",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "@thewaywardmelody/wayward-syntax": "file:vendor/wayward-syntax"
+  },
+  "bin": {
+    "pq-game-material": "./dist/cli/main.js"
+  },
+  "framework": {
+    "source": [
+      ".material"
+    ],
+    "element": false,
+    "ends": false,
+    "print": false,
+    "bundle": false,
+    "example": "examples/kitchen-rush.material",
+    "broken": "examples/broken.material"
   }
 }

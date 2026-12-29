@@ -1,6 +1,10 @@
-// The settings panel deliberately mirrors pq-rulebook's built-in theme: same warm paper palette,
-// same accent, same restrained controls. Keep the two in sync when changing either one.
+import { NEUTRAL_CSS } from "./neutral-generated";
+
 export const STYLES = `
+/* neutral */
+${NEUTRAL_CSS}
+/* end neutral */
+
 .settings, .settings *, .settings *::before, .settings *::after
 {
     box-sizing: border-box;
@@ -21,20 +25,21 @@ export const STYLES = `
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
 
-    --border-radius: 0.375em;
-    --text-color: #222222;
-    --bg-color: #FCF6F0;
-    --panel-color: #fffdf9;
-    --mid-color: #77695e;
-    --border-color: rgba(34, 17, 0, 0.14);
-    --accent-color: #6d4433;
-    --accent-soft: #f3e8e0;
-    --input-bg: #FFFFFF;
+    --border-radius: var(--theme-corner, var(--neutral-corner));
+    --text-color: var(--theme-ink, var(--neutral-ink));
+    --bg-color: var(--theme-paper, var(--neutral-paper));
+    --panel-color: var(--theme-surface, var(--neutral-surface));
+    --mid-color: var(--theme-muted, var(--neutral-muted));
+    --border-color: color-mix(in srgb, var(--theme-line, var(--neutral-line)) 40%, var(--theme-surface, var(--neutral-surface)));
+    --accent-color: var(--theme-accent, var(--neutral-accent));
+    --accent-ink: var(--theme-accent-ink, var(--neutral-accent-ink));
+    --accent-soft: var(--theme-raised, var(--neutral-raised));
+    --input-bg: var(--theme-surface, var(--neutral-surface));
 
-    --font-heading: Dosis, "Trebuchet MS", Helvetica, Arial, sans-serif;
-    --font-body: Raleway, "Trebuchet MS", Helvetica, Arial, sans-serif;
+    --font-heading: var(--theme-font-heading, var(--neutral-font-heading));
+    --font-body: var(--theme-font-body, var(--neutral-font-body));
     --font-size: 16px;
-    --shadow: 0 1px 2px rgba(34, 17, 0, 0.08), 0 4px 14px rgba(34, 17, 0, 0.06);
+    --shadow: var(--theme-shadow, var(--neutral-shadow));
 }
 
 .settings h1
@@ -82,7 +87,7 @@ export const STYLES = `
 .settings-tools button:hover
 {
     color: var(--text-color);
-    background: #ffffff;
+    background: var(--input-bg);
     border-color: var(--border-color);
 }
 
@@ -133,7 +138,7 @@ export const STYLES = `
 
 .settings-group-header:hover
 {
-    background: #eee0d5;
+    background: var(--border-color);
 }
 
 /* show that a group header folds, without needing any extra markup */
@@ -156,7 +161,7 @@ export const STYLES = `
     gap: 0.35em 0.75em;
     width: 100%;
     padding: 0.55em 0;
-    border-bottom: 1px solid rgba(34, 17, 0, 0.08);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .settings-element:last-child
@@ -259,7 +264,7 @@ export const STYLES = `
 .settings-element > input[type="file"]::-webkit-file-upload-button:hover
 {
     color: var(--text-color);
-    background: #ffffff;
+    background: var(--input-bg);
 }
 
 .settings-element > input:focus-visible,
@@ -334,7 +339,7 @@ export const STYLES = `
 .settings-remark:hover,
 .settings-remark.active
 {
-    color: #ffffff;
+    color: var(--accent-ink);
     background: var(--accent-color);
     border-color: var(--accent-color);
 }
@@ -365,7 +370,7 @@ export const STYLES = `
     letter-spacing: 0.06em;
     text-transform: uppercase;
     line-height: 1.2;
-    color: #ffffff;
+    color: var(--accent-ink);
     background: var(--accent-color);
     border: 0;
     border-radius: var(--border-radius);
@@ -375,7 +380,7 @@ export const STYLES = `
 
 .settings-container > button:hover
 {
-    background: #4f2f22;
+    filter: brightness(0.88);
 }
 
 .settings-container > button:active

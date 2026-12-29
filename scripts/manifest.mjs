@@ -9,6 +9,8 @@
 export const STATIC_FILES = [
     ["src/renderers/pixi/pixi.mjs", "renderers/pixi/pixi.mjs"],
     ["src/renderers/pixi/pixi-filters.mjs", "renderers/pixi/pixi-filters.mjs"],
+    ["src/core/engine/generated.js", "core/engine/generated.js"],
+    ["src/core/engine/generated.d.ts", "core/engine/generated.d.ts"],
 ];
 
 export const BUNDLE_FILE = "pq-game-material.global.js";

@@ -301,7 +301,7 @@ const setupRenderer = (config:GameConfig) =>
     // document generation stays on the canvas renderer: one huge page per material, no realtime frames
     const renderer = config._game.renderer ?? createRenderer({ force: "canvas" });
     config._game.renderer = renderer;
-    renderer.debugLayoutOperation = debugEnabled(config, "layout-operation");
+    renderer.debugLayoutOperation = debugEnabled(config, "layoutOperation");
     renderer.debugText = debugEnabled(config, "text");
     setStrictWarnings(debugEnabled(config, "strict"));
     return renderer; 
