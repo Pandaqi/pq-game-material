@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
-const shared = join(root, "../../ecosystem/wayward-syntax/scripts/vendor.mjs");
+const shared = join(root, "../../../ecosystem/wayward-syntax/scripts/vendor.mjs");
 
 const run = (args: string[], cwd: string) =>
     Bun.spawnSync([process.execPath, join(root, "dist/cli/main.js"), ...args], { cwd, stdout: "pipe", stderr: "pipe" });
